@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>الواقع الافتراضي (VR)</title>
+    <style>
+        /* تنسيقات خاصة بصفحة الواقع الافتراضي */
+        .site-footer {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            padding: 3rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1 1 300px;
+        }
+        
+        .footer-section h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+        }
+        
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-section ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+        
+        .social-links li a {
+            display: flex;
+            align-items: center;
+        }
+        
+        .social-links li a i {
+            margin-left: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #374151;
+            font-size: 0.9rem;
+        }
+        .vr-content {
+            padding: 2rem 0;
+        }
+        
+        .vr-content h2 {
+            color: #4a5568;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.6rem;
+            position: relative;
+            padding-right: 1rem;
+        }
+        
+        .vr-content h2:before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0.5rem;
+            height: 1.2rem;
+            width: 4px;
+            background: linear-gradient(to bottom, #6366f1, #3b82f6);
+            border-radius: 2px;
+        }
+        
+        .vr-content p {
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            color: #4b5563;
+        }
+        
+        .vr-content ul {
+            padding-right: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .vr-content li {
+            margin-bottom: 0.7rem;
+            line-height: 1.6;
+            color: #4b5563;
+        }
+        
+        .vr-content strong {
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        
+        .vr-demo {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vr-demo h3 {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .vr-demo-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .vr-demo-text {
+            flex: 1 1 400px;
+        }
+        
+        .vr-demo-visual {
+            flex: 1 1 400px;
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .vr-demo-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .vr-demo-visual:hover img {
+            transform: scale(1.05);
+        }
+        
+        .vr-demo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .vr-demo-visual:hover .vr-demo-overlay {
+            opacity: 1;
+        }
+        
+        .vr-demo-btn {
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vr-demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .vr-panorama {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .vr-panorama iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .vr-panorama-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .vr-panorama-placeholder i {
+            font-size: 3rem;
+            color: #6366f1;
+            margin-bottom: 1rem;
+        }
+        
+        .vr-panorama-placeholder p {
+            font-size: 1.2rem;
+            color: #4b5563;
+        }
+        
+        .vr-devices {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .vr-device {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .vr-device:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vr-device-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .vr-device-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .vr-device:hover .vr-device-img img {
+            transform: scale(1.1);
+        }
+        
+        .vr-device-info {
+            padding: 1.5rem;
+        }
+        
+        .vr-device-info h4 {
+            color: #3b82f6;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .vr-device-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+      <div class="navigation">
+        <img src="images/logo.svg" alt="VR/AR Education logo" class="logo" />
+        <nav>
+          <ul>
+            <li><a href="web.html" class="nav-link"><i class="fas fa-home"></i> الصفحه الرئيسيه </a></li>
+            <li><a href="vr.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> الواقع الافتراضي </a></li>
+            <li><a href="ar.html" class="nav-link"><i class="fas fa-mobile-alt"></i> الواقع المعزز</a></li>
+            <li><a href="exam.html" class="nav-link"><i class="fas fa-question-circle"></i> الاختبار</a></li>
+            <div class="nav-button">
+              <button class="btn white-btn" id="loginBtn" onclick="window.location.href='we1.html'"><span><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</span></button>
+              <button class="btn" id="registerBtn" onclick="window.location.href='we2.html'"><span><i class="fas fa-user-plus"></i> إنشاء حساب</span></button>
+            </div>
+          </ul>
+        </nav>
+     
+        <div class="nav-menu-btn">
+          <i class="fas fa-bars" onclick="myMenuFunction()"></i>
+        </div>
+      </div>
+      <div class="hero-content">
+        <h1>الواقع الافتراضي (VR)</h1>
+        <p>اكتشف عالم الواقع الافتراضي وتعرف على تقنياته وتطبيقاته المختلفة وكيف يمكن أن يغير طريقة تعلمنا وعملنا وترفيهنا.</p>
+        <button class="cta-button" onclick="scrollToDemo()"><span><i class="fas fa-play-circle"></i> جرب الواقع الافتراضي</span></button>
+      </div>
+    </header>
+
+      <section class="hero">
+      <img src="virtual-reality-vr01.webp" alt="صورة الواقع الافتراضي" class="heroImg" />
+      <div class="heroSub">
+        <h1 class="name">الواقع الافتراضي (VR)</h1>
+        <p class="title">تُعد تقنية الواقع الافتراضي من أبرز الابتكارات التي أعادت تشكيل مستقبل التعليم، حيث تحول الدروس النظرية إلى تجارب حية وتفاعلية.</p>
+        
+        <div class="vr-content">
+          <h2>ما هو الواقع الافتراضي؟</h2>
+          <p>الواقع الافتراضي هو تقنية تسمح للمستخدم بالانغماس في بيئة رقمية ثلاثية الأبعاد تحاكي الواقع أو تخلق عوالم خيالية جديدة. يتم ذلك عبر استخدام نظارات أو خوذات خاصة تعزل المستخدم عن العالم الحقيقي وتنقله إلى العالم الافتراضي.</p>
+          
+          <h2>تقنيات الواقع الافتراضي</h2>
+          <ul>
+            <li><strong>نظارات الواقع الافتراضي:</strong> مثل Oculus Quest و HTC Vive و PlayStation VR</li>
+            <li><strong>أنظمة تتبع الحركة:</strong> تسمح بتتبع حركات المستخدم ونقلها إلى العالم الافتراضي</li>
+            <li><strong>وحدات التحكم:</strong> تسمح بالتفاعل مع العناصر في البيئة الافتراضية</li>
+            <li><strong>منصات الحركة:</strong> تسمح للمستخدم بالمشي والحركة في العالم الافتراضي</li>
+          </ul>
+          
+          <h2>تطبيقات الواقع الافتراضي</h2>
+          <ul>
+            <li><strong>التعليم:</strong> محاكاة تجارب علمية، زيارات افتراضية للمتاحف والمواقع التاريخية، تدريب المهارات المعقدة</li>
+            <li><strong>الطب:</strong> تدريب الأطباء على العمليات الجراحية، علاج الرهاب والاضطرابات النفسية، إعادة التأهيل البدني</li>
+            <li><strong>الترفيه:</strong> ألعاب الفيديو الغامرة، السينما التفاعلية، الحفلات الموسيقية الافتراضية</li>
+            <li><strong>الهندسة والتصميم:</strong> تصميم المباني والمنتجات واختبارها قبل البناء الفعلي، محاكاة بيئات العمل</li>
+            <li><strong>التسويق والمبيعات:</strong> عرض المنتجات بشكل تفاعلي، تجربة افتراضية للمنتجات قبل الشراء</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="vr-demo" id="vr-demo">
+      <h2>جرب الواقع الافتراضي</h2>
+      <p>يمكنك تجربة الواقع الافتراضي مباشرة من متصفحك من خلال التجارب التفاعلية التالية:</p>
+      
+      <div class="vr-demo-content">
+        <div class="vr-demo-text">
+          <h3>جولة افتراضية في المتحف</h3>
+          <p>استكشف المتحف الافتراضي واكتشف القطع الأثرية والفنية بطريقة تفاعلية. يمكنك التنقل بين الغرف والتفاعل مع المعروضات للحصول على معلومات إضافية.</p>
+          <p>استخدم مؤشر الماوس للتحرك والنقر على العناصر للتفاعل معها. يمكنك أيضًا استخدام مفاتيح الأسهم للتنقل.</p>
+        </div>
+        <div class="vr-demo-visual">
+          <img src="petra-oculus-iheritage.webp" alt="جولة افتراضية في المتحف" />
+          <div class="vr-demo-overlay">
+            <button class="vr-demo-btn" onclick="startVRExperience('museum')">ابدأ الجولة الافتراضية</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="vr-panorama" id="vr-panorama">
+        <div class="vr-panorama-placeholder" onclick="loadPanorama()">
+          <i class="fas fa-vr-cardboard"></i>
+          <p>انقر هنا لتحميل تجربة الواقع الافتراضي 360 درجة</p>
+        </div>
+        <!-- سيتم تحميل iframe هنا عند النقر -->
+      </div>
+      
+      <div class="vr-demo-content">
+        <div class="vr-demo-visual">
+          <img src="cost-effective-virtual-reality-healthcare-simulation-simx.webp" alt="محاكاة طبية" />
+          <div class="vr-demo-overlay">
+            <button class="vr-demo-btn" onclick="startVRExperience('medical')">ابدأ المحاكاة الطبية</button>
+          </div>
+        </div>
+        <div class="vr-demo-text">
+          <h3>محاكاة طبية تعليمية</h3>
+          <p>جرب محاكاة طبية تفاعلية تسمح لك بالتعرف على جسم الإنسان وأعضائه بطريقة ثلاثية الأبعاد. هذه المحاكاة مفيدة للطلاب والمهتمين بالمجال الطبي.</p>
+          <p>استخدم أدوات التحكم للتكبير والتصغير والتدوير لاستكشاف نماذج الأعضاء المختلفة بالتفصيل.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="heroSub">
+        <h2>أجهزة الواقع الافتراضي الشائعة</h2>
+        <p>تتنوع أجهزة الواقع الافتراضي من حيث القدرات والسعر والاستخدامات. إليك بعض الأجهزة الأكثر شيوعاً في السوق:</p>
+        
+        <div class="vr-devices">
+          <div class="vr-device">
+            <div class="vr-device-img">
+              <img src="3412504c-9aa7-4290-8979-20f6c0cbf630.__CR0,0,970,600_PT0_SX970_V1___.jpg" alt="Oculus Quest 2" />
+            </div>
+            <div class="vr-device-info">
+              <h4>Oculus Quest 2</h4>
+              <p>جهاز واقع افتراضي مستقل لا يحتاج لكمبيوتر، يوفر تجربة لاسلكية مع تتبع حركة دقيق ووحدات تحكم متطورة.</p>
+            </div>
+          </div>
+          
+          <div class="vr-device">
+            <div class="vr-device-img">
+              <img src="vive_pro_pdp_desktop-mian-min.webp" alt="HTC Vive Pro" />
+            </div>
+            <div class="vr-device-info">
+              <h4>HTC Vive Pro</h4>
+              <p>نظام واقع افتراضي متطور يتصل بالكمبيوتر، يوفر دقة عالية وتتبع حركة في مساحة واسعة مع تجربة غامرة.</p>
+            </div>
+          </div>
+          
+          <div class="vr-device">
+            <div class="vr-device-img">
+              <img src="Sony-Playstation-VR-Headset-with-Camera-Bundle-3002492_6e090f60-a583-4c7a-ab88-24abd5ffb696_1.621bb7063dd633612bb8532a7fb8bf0d.webp" alt="PlayStation VR" />
+            </div>
+            <div class="vr-device-info">
+              <h4>PlayStation VR</h4>
+              <p>نظام واقع افتراضي مصمم خصيصاً لمنصة PlayStation، يوفر تجربة ألعاب غامرة بتكلفة معقولة.</p>
+            </div>
+          </div>
+          
+          <div class="vr-device">
+            <div class="vr-device-img">
+              <img src="71ZgOpN805L._AC_UF1000,1000_QL80_.jpg" alt="Valve Index" />
+            </div>
+            <div class="vr-device-info">
+              <h4>Valve Index</h4>
+              <p>نظام واقع افتراضي متطور للغاية مع وحدات تحكم فريدة تتيح تتبع أصابع اليد بشكل كامل وشاشات عالية الدقة.</p>
+            </div>
+          </div>
+        </div>
+        
+        <h2>مستقبل الواقع الافتراضي</h2>
+        <ul>
+          <li>تطوير أجهزة أصغر حجماً وأخف وزناً وأكثر راحة</li>
+          <li>تحسين دقة العرض والرسومات لتجربة أكثر واقعية</li>
+          <li>دمج تقنيات اللمس والشم لتعزيز التجربة الحسية</li>
+          <li>توسع استخدامه في مجالات التعليم عن بعد والعمل الافتراضي</li>
+        </ul>
+      </div>
+      <img src="كيف-يؤثر-الواقع-المعزز-و-الواقع-الافتراضي-على-العالم--780x470.jpeg" alt="مستقبل الواقع الافتراضي" class="heroImg" />
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>عن الموقع</h3>
+          <p>موقع تعليمي متخصص في تقنيات الواقع الافتراضي والواقع المعزز، يهدف إلى نشر المعرفة وتبسيط هذه التقنيات للمستخدم العربي.</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <ul>
+            <li><a href="web.html">الصفحة الرئيسية</a></li>
+            <li><a href="vr.html">الواقع الافتراضي</a></li>
+            <li><a href="ar.html">الواقع المعزز</a></li>
+            <li><a href="exam.html">اختبر معلوماتك</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <ul class="social-links">
+            <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+            <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+            <li><a href="#"><i class="fab fa-instagram"></i> انستغرام</a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2023 جميع الحقوق محفوظة | تم التطوير بواسطة فريق تقنيات الواقع الافتراضي</p>
+      </div>
+    </footer>
+    
+    <!-- زر العودة للأعلى -->
+    <button id="back-to-top" title="العودة للأعلى">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+      // زر العودة للأعلى
+      const backToTopButton = document.getElementById('back-to-top');
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTopButton.style.display = 'block';
+        } else {
+          backToTopButton.style.display = 'none';
+        }
+      });
+      
+      backToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // وظيفة قائمة التنقل للجوال
+      function myMenuFunction() {
+        const navLinks = document.querySelector('nav ul');
+        if (navLinks.style.display === 'flex') {
+          navLinks.style.display = 'none';
+        } else {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'column';
+        }
+      }
+      
+      // إضافة استجابة للشاشات الصغيرة
+      window.addEventListener('resize', () => {
+        const navLinks = document.querySelector('nav ul');
+        if (window.innerWidth > 768) {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'row';
+        } else {
+          navLinks.style.display = 'none';
+        }
+      });
+      
+      // التمرير إلى قسم التجربة
+      function scrollToDemo() {
+        const demoSection = document.getElementById('vr-demo');
+        demoSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      // تحميل البانوراما
+      function loadPanorama() {
+        const panoramaContainer = document.getElementById('vr-panorama');
+        const placeholder = panoramaContainer.querySelector('.vr-panorama-placeholder');
+        
+        // إنشاء iframe للبانوراما
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.google.com/maps/embed?pb=!4v1620000000000!6m8!1m7!1sCAoSLEFGMVFpcE9fS2FjVnZiWE5QY0dWaU9XTnBkSFpwZEhacGRIWnBkSFpwZEhZaQ!2m2!1d48.8583701!2d2.2944813!3f0!4f0!5f0.7820865974627469';
+        iframe.allowFullscreen = true;
+        
+        // إزالة المؤشر وإضافة الـ iframe
+        placeholder.style.display = 'none';
+        panoramaContainer.appendChild(iframe);
+      }
+      
+      // بدء تجربة الواقع الافتراضي
+      function startVRExperience(type) {
+        alert('هذه محاكاة لتجربة الواقع الافتراضي. في التطبيق الحقيقي، ستبدأ هنا تجربة ' + (type === 'museum' ? 'المتحف الافتراضي' : 'المحاكاة الطبية'));
+      }
+    </script>
+</body>
+</html>

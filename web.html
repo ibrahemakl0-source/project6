@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>الواقع الافتراضي والواقع المعزز</title>
+    <style>
+        /* تنسيقات عامة */
+        .hide {
+            display: none;
+        }
+        
+        @media (min-width: 640px) {
+            .btn-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* تنسيقات الفوتر */
+        .site-footer {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            padding: 3rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1 1 300px;
+        }
+        
+        .footer-section h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+        }
+        
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-section ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+        
+        .social-links li a {
+            display: flex;
+            align-items: center;
+        }
+        
+        .social-links li a i {
+            margin-left: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #374151;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+            }
+            
+            .footer-section {
+                margin-bottom: 2rem;
+            }
+        }
+        
+        /* زر العودة للأعلى */
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 99;
+            display: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        #back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* تحسينات الهيدر */
+        .logo {
+            max-height: 60px;
+            border-radius: 8px;
+        }
+        
+        .navigation {
+            padding: 1rem 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin: 1rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+        
+        .nav-link:hover {
+            background-color: #f3f4f6;
+            transform: translateY(-2px);
+        }
+        
+        .nav-link i {
+            color: #6366f1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            padding: 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        .cta-button {
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            animation: fadeIn 1.8s ease-in-out;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+        
+        .cta-button span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Fix for image sizing */
+        .heroImg {
+            max-width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+      <div class="navigation">
+        <img src="images/logo.svg" alt="VR/AR Education logo" class="logo" />
+        <nav>
+          <ul>
+            <li><a href="web.html" class="nav-link"><i class="fas fa-home"></i> الصفحه الرئيسيه </a></li>
+            <li><a href="vr.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> الواقع الافتراضي </a></li>
+            <li><a href="ar.html" class="nav-link"><i class="fas fa-mobile-alt"></i> الواقع المعزز</a></li>
+            <li><a href="exam.html" class="nav-link"><i class="fas fa-question-circle"></i> الاختبار</a></li>
+            <div class="nav-button">
+              <button class="btn white-btn" id="loginBtn" onclick="window.location.href='we1.html'"><span><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</span></button>
+              <button class="btn" id="registerBtn" onclick="window.location.href='we2.html'"><span><i class="fas fa-user-plus"></i> إنشاء حساب</span></button>
+            </div>
+          </ul>
+        </div>
+     
+        <div class="nav-menu-btn">
+          <i class="fas fa-bars" onclick="myMenuFunction()"></i>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1>الواقع الافتراضي (VR) والواقع المعزز (AR)</h1>
+        <p>الواقع الافتراضي (VR) بيغمر المستخدم في عالم رقمي بالكامل باستخدام نظارات خاصة.
+           الواقع المعزز (AR) بيضيف عناصر رقمية على العالم الحقيقي زي فلاتر الكاميرا أو ألعاب زي بوكيمون جو.</p>
+        <button class="cta-button" onclick="window.location.href='we2.html'"><span><i class="fas fa-rocket"></i> سجل الآن</span></button>
+      </div>
+  </header>
+
+    <section class="hero" id="الواقع الافتراضي">      
+      <img src="virtual-reality-vr01.webp" alt="صورة الواقع الافتراضي" class="heroImg" />
+      <div class="heroSub">
+        <h1 class="name">الواقع الافتراضي (VR)</h1>
+        <p class="title">تُعد تقنية الواقع الافتراضي من أبرز الابتكارات التي أعادت تشكيل مستقبل التعليم، حيث تحول الدروس النظرية إلى تجارب حية وتفاعلية.</p>
+        
+        <div class="vr-content">
+          <h2>ما هو الواقع الافتراضي؟</h2>
+          <p>الواقع الافتراضي هو تقنية تسمح للمستخدم بالانغماس في بيئة رقمية ثلاثية الأبعاد تحاكي الواقع أو تخلق عوالم خيالية جديدة. يتم ذلك عبر استخدام نظارات أو خوذات خاصة تعزل المستخدم عن العالم الحقيقي وتنقله إلى العالم الافتراضي.</p>
+          
+          <h2>تقنيات الواقع الافتراضي</h2>
+          <ul>
+            <li><strong>نظارات الواقع الافتراضي:</strong> مثل Oculus Quest و HTC Vive و PlayStation VR</li>
+            <li><strong>أنظمة تتبع الحركة:</strong> تسمح بتتبع حركات المستخدم ونقلها إلى العالم الافتراضي</li>
+            <li><strong>وحدات التحكم:</strong> تسمح بالتفاعل مع العناصر في البيئة الافتراضية</li>
+            <li><strong>منصات الحركة:</strong> تسمح للمستخدم بالمشي والحركة في العالم الافتراضي</li>
+          </ul>
+          
+          <h2>تطبيقات الواقع الافتراضي</h2>
+          <ul>
+            <li><strong>التعليم:</strong> محاكاة تجارب علمية، زيارات افتراضية للمتاحف والمواقع التاريخية، تدريب المهارات المعقدة</li>
+            <li><strong>الطب:</strong> تدريب الأطباء على العمليات الجراحية، علاج الرهاب والاضطرابات النفسية، إعادة التأهيل البدني</li>
+            <li><strong>الترفيه:</strong> ألعاب الفيديو الغامرة، السينما التفاعلية، الحفلات الموسيقية الافتراضية</li>
+            <li><strong>الهندسة والتصميم:</strong> تصميم المباني والمنتجات واختبارها قبل البناء الفعلي، محاكاة بيئات العمل</li>
+            <li><strong>التسويق والمبيعات:</strong> عرض المنتجات بشكل تفاعلي، تجربة افتراضية للمنتجات قبل الشراء</li>
+          </ul>
+          
+          <h2>مميزات الواقع الافتراضي</h2>
+          <ul>
+            <li>تجربة غامرة بالكامل تعزل المستخدم عن العالم الخارجي</li>
+            <li>إمكانية خلق بيئات وتجارب يصعب تحقيقها في الواقع</li>
+            <li>تفاعل كامل مع البيئة الافتراضية باستخدام وحدات تحكم خاصة</li>
+            <li>تحسين التعلم من خلال التجربة المباشرة والتفاعل</li>
+            <li>تقليل المخاطر في التدريب على المهام الخطرة</li>
+          </ul>
+          
+          <h2>مستقبل الواقع الافتراضي</h2>
+          <ul>
+            <li>تطوير أجهزة أصغر حجماً وأخف وزناً وأكثر راحة</li>
+            <li>تحسين دقة العرض والرسومات لتجربة أكثر واقعية</li>
+            <li>دمج تقنيات اللمس والشم لتعزيز التجربة الحسية</li>
+            <li>توسع استخدامه في مجالات التعليم عن بعد والعمل الافتراضي</li>
+          </ul>
+        </div>
+        
+        <button onclick="window.location.href='vr.html'"><span>ابدأ الآن</span></button>
+      </div>
+    </section>
+
+
+
+    <section class="heo" id="الواقع المعزز">
+      <div class="heoSub">
+        <h1 class="name">الواقع المعزز (AR)</h1>
+        <p class="title">الواقع المعزز من أبرز الابتكارات التي أعادت تشكيل مستقبل التعليم، إذ تحول الدروس النظرية إلى تجارب حية وتفاعلية تُسهم في تعزيز الفهم وتنمية الفضول. فمن خلال هذه التقنيات، يمكن للمتعلمين استكشاف المفاهيم المعقدة بطريقة محسوسة وشيّقة.</p>
+        
+        <div class="ar-content">
+          <h2>ما هو الواقع المعزز؟</h2>
+          <p>الواقع المعزز هو تقنية تدمج العناصر الرقمية مع البيئة الحقيقية في الوقت الفعلي. على عكس الواقع الافتراضي، لا يتم عزل المستخدم عن العالم الحقيقي، بل يتم إضافة طبقة من المعلومات الرقمية فوق ما يراه المستخدم من العالم الحقيقي.</p>
+          
+          <h2>تقنيات الواقع المعزز</h2>
+          <ul>
+            <li><strong>الهواتف الذكية والأجهزة اللوحية:</strong> الأكثر شيوعاً لتجارب الواقع المعزز</li>
+            <li><strong>نظارات الواقع المعزز:</strong> مثل Microsoft HoloLens و Magic Leap</li>
+            <li><strong>تقنيات التعرف على الصور:</strong> تسمح للتطبيق بالتعرف على الأشياء في العالم الحقيقي</li>
+            <li><strong>تقنيات تحديد المواقع:</strong> تستخدم GPS لربط المحتوى الرقمي بمواقع محددة</li>
+          </ul>
+          
+          <h2>تطبيقات الواقع المعزز</h2>
+          <ul>
+            <li><strong>التعليم:</strong> إضافة معلومات تفاعلية للكتب المدرسية، تجسيد النماذج العلمية، تحويل الفصول الدراسية إلى بيئات تفاعلية</li>
+            <li><strong>التسوق:</strong> تجربة المنتجات قبل الشراء، مثل الملابس والأثاث والمكياج</li>
+            <li><strong>السياحة:</strong> دليل سياحي تفاعلي يعرض معلومات عن المعالم، إعادة بناء المواقع التاريخية افتراضياً</li>
+            <li><strong>الألعاب:</strong> ألعاب تفاعلية في البيئة الحقيقية مثل بوكيمون جو وMinecraft Earth</li>
+            <li><strong>الصناعة:</strong> تدريب العمال، صيانة المعدات المعقدة، تحسين عمليات التصنيع</li>
+            <li><strong>الطب:</strong> مساعدة الجراحين أثناء العمليات، تدريب الطلاب، تشخيص الأمراض</li>
+          </ul>
+          
+          <h2>مميزات الواقع المعزز</h2>
+          <ul>
+            <li>لا يتطلب معدات معقدة، يمكن استخدامه عبر الهواتف الذكية</li>
+            <li>يحافظ على تواصل المستخدم مع العالم الحقيقي</li>
+            <li>سهولة الاستخدام والوصول مقارنة بالواقع الافتراضي</li>
+            <li>تكلفة أقل من تقنيات الواقع الافتراضي</li>
+            <li>إمكانية الاستخدام الجماعي والتفاعل الاجتماعي</li>
+          </ul>
+          
+          <h2>مستقبل الواقع المعزز</h2>
+          <ul>
+            <li>تطوير نظارات واقع معزز أكثر تطوراً وأقل حجماً</li>
+            <li>دمج تقنيات الذكاء الاصطناعي لتحسين التعرف على الأشياء</li>
+            <li>تطبيقات أكثر تكاملاً مع الحياة اليومية والعمل</li>
+            <li>انتشار استخدامه في التعليم والتدريب المهني</li>
+            <li>تطوير تجارب اجتماعية مشتركة باستخدام الواقع المعزز</li>
+          </ul>
+        </div>
+        
+        <button onclick="window.location.href='ar.html'"><span>ابدأ الآن</span></button>
+      </div>
+      <img src="ar_shopping.webp" alt="صورة الواقع المعزز" class="heroImg" />
+    </section>
+
+    <!-- تم نقل قسم الاختبار إلى صفحة منفصلة (exam.html) -->
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>عن الموقع</h3>
+          <p>موقع تعليمي متخصص في تقنيات الواقع الافتراضي والواقع المعزز، يهدف إلى نشر المعرفة وتبسيط هذه التقنيات للمستخدم العربي.</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <ul>
+            <li><a href="#الواقع الافتراضي">الواقع الافتراضي</a></li>
+            <li><a href="#الواقع المعزز">الواقع المعزز</a></li>
+            <li><a href="exam.html">اختبر معلوماتك</a></li>
+            <li><a href="we1.html">تسجيل الدخول</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <ul class="social-links">
+            <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+            <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+            <li><a href="#"><i class="fab fa-instagram"></i> انستغرام</a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2023 جميع الحقوق محفوظة | تم التطوير بواسطة فريق تقنيات الواقع الافتراضي</p>
+      </div>
+    </footer>
+    
+    <!-- زر العودة للأعلى -->
+    <button id="back-to-top" title="العودة للأعلى">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+      // زر العودة للأعلى
+// Remove duplicate declaration since backToTopButton is already declared below
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTopButton.style.display = 'block';
+        } else {
+          backToTopButton.style.display = 'none';
+        }
+      });
+      
+      backToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    </script>
+
+    <script>
+      // زر العودة للأعلى
+      const backToTopButton = document.getElementById('back-to-top');
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTopButton.style.display = 'block';
+        } else {
+          backToTopButton.style.display = 'none';
+        }
+      });
+      
+      backToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    </script>
+</body>
+</html>

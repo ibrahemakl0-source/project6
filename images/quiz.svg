@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background shape -->
+  <rect x="100" y="100" width="312" height="312" rx="20" ry="20" fill="#f8f9fa" />
+  
+  <!-- Quiz elements -->
+  <rect x="150" y="150" width="212" height="50" rx="8" ry="8" fill="#e5e7eb" />
+  
+  <!-- Answer options -->
+  <rect x="150" y="220" width="212" height="35" rx="6" ry="6" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2" />
+  <rect x="150" y="270" width="212" height="35" rx="6" ry="6" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2" />
+  <rect x="150" y="320" width="212" height="35" rx="6" ry="6" fill="#10b981" stroke="#10b981" stroke-width="2" />
+  <rect x="150" y="370" width="212" height="35" rx="6" ry="6" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2" />
+  
+  <!-- Checkmark for correct answer -->
+  <circle cx="170" cy="337.5" r="10" fill="#fff" />
+  <path d="M165,337.5 L170,342.5 L177.5,332.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Question mark icon -->
+  <circle cx="256" cy="125" r="15" fill="#6366f1" />
+  <path d="M252,120 C252,117 254,115 256,115 C258,115 260,117 260,120 C260,123 258,125 256,125 L256,130" stroke="#fff" stroke-width="2" fill="none" />
+  <circle cx="256" cy="135" r="2" fill="#fff" />
+  
+  <!-- Progress bar -->
+  <rect x="150" y="420" width="212" height="10" rx="5" ry="5" fill="#e5e7eb" />
+  <rect x="150" y="420" width="106" height="10" rx="5" ry="5" fill="#6366f1" />
+</svg>

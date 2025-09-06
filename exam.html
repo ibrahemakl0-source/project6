@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>اختبار الواقع الافتراضي والواقع المعزز</title>
+    <style>
+        /* تنسيقات قسم الاختبار */
+        .site-footer {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            padding: 3rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1 1 300px;
+        }
+        
+        .footer-section h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+        }
+        
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-section ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+        
+        .social-links li a {
+            display: flex;
+            align-items: center;
+        }
+        
+        .social-links li a i {
+            margin-left: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #374151;
+            font-size: 0.9rem;
+        }
+        .exam-section {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .exam-intro {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+              .bod{
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background-color: #eaf2f8;
+          margin: 0;
+          padding: 0;
+          justify-content: center;
+display: flex;
+text-align:right;
+        }
+
+      .container {
+          max-width: 900px;
+          width: 100%;
+          padding: 30px 20px;
+      }
+
+      h1 {
+          text-align: center;
+          color: #2c3e50;
+          font-size: 2.2em;
+          margin-bottom: 30px;
+          text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      }
+
+      .question {
+          background-color: #fff;
+          border-radius: 12px;
+          padding: 25px;
+          margin-bottom: 25px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+          transition: transform 0.2s;
+      }
+
+      .question:hover {
+          transform: translateY(-3px);
+      }
+
+      h3 {
+          color: #34495e;
+          margin-bottom: 20px;
+          font-size: 1.2em;
+      }
+
+      .options {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+      }
+
+      .option {
+          padding: 12px 16px;
+          border: 1px solid #d0d7de;
+          border-radius: 6px;
+          background-color: #f9f9f9;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          font-size: 1em;
+      }
+
+      .option:hover {
+          background-color: #e8f4fd;
+      }
+
+      .option.correct {
+          background-color: #d4edda;
+          border-color: #28a745;
+          color: #155724;
+          font-weight: bold;
+      }
+
+      .option.incorrect {
+          background-color: #f8d7da;
+          border-color: #dc3545;
+          color: #721c24;
+          font-weight: bold;
+      }
+
+      .feedback {
+          margin-top: 15px;
+          padding: 12px;
+          border-radius: 6px;
+          display: none;
+          font-weight: bold;
+          font-size: 0.95em;
+      }
+
+      .feedback.correct {
+          background-color: #d4edda;
+          color: #155724;
+      }
+
+      .feedback.incorrect {
+          background-color: #f8d7da;
+          color: #721c24;
+      }
+
+      @media (max-width: 768px) {
+          .question {
+              padding: 20px;
+          }
+
+          h1 {
+              font-size: 1.6em;
+          }
+      }
+  
+        #quiz-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        #question {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+        
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        
+        .answer-btn {
+            background-color: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: right;
+        }
+        
+        .answer-btn:hover {
+            background-color: #e5e7eb;
+        }
+        
+        .answer-btn.correct {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .answer-btn.wrong {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .start-btn, .next-btn {
+            font-size: 1.1rem;
+            font-weight: bold;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .start-btn:hover, .next-btn:hover {
+            background: linear-gradient(to right, #4f46e5, #2563eb);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .hide {
+            display: none;
+        }
+        
+        #result {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        #result h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+        
+        #result p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #4b5563;
+        }
+        
+        .result-chart {
+            background-color: #f3f4f6;
+            border-radius: 4px;
+            height: 2rem;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .result-bar {
+            height: 100%;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        #progress-bar {
+            width: 100%;
+            height: 0.5rem;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            margin-top: 1.5rem;
+            overflow: hidden;
+        }
+        
+        #progress {
+            height: 100%;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        @media (min-width: 640px) {
+            .btn-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+      <div class="navigation">
+        <img src="images/logo.svg" alt="VR/AR Education logo" class="logo" />
+        <nav>
+          <ul>
+            <li><a href="web.html" class="nav-link"><i class="fas fa-home"></i> الصفحه الرئيسيه </a></li>
+            <li><a href="vr.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> الواقع الافتراضي </a></li>
+            <li><a href="ar.html" class="nav-link"><i class="fas fa-mobile-alt"></i> الواقع المعزز</a></li>
+            <li><a href="exam.html" class="nav-link"><i class="fas fa-question-circle"></i> الاختبار</a></li>
+            <div class="nav-button">
+              <button class="btn white-btn" id="loginBtn" onclick="window.location.href='we1.html'"><span><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</span></button>
+              <button class="btn" id="registerBtn" onclick="window.location.href='we2.html'"><span><i class="fas fa-user-plus"></i> إنشاء حساب</span></button>
+            </div>
+          </ul>
+        </nav>
+     
+        <div class="nav-menu-btn">
+          <i class="fas fa-bars" onclick="myMenuFunction()"></i>
+        </div>
+      </div>
+      <div class="hero-content">
+        <h1>اختبر معلوماتك عن الواقع الافتراضي والمعزز</h1>
+        <p>قم بالإجابة على الأسئلة لمعرفة مدى فهمك لتقنيات الواقع الافتراضي والواقع المعزز وتطبيقاتهما المختلفة.</p>
+      </div>
+    </header>
+
+    <div class="bod">
+      <div class="container">
+        <h1>اختبار الواقع الافتراضي والواقع المعزز</h1>
+        <div id="quiz">
+            <div class="question" data-correct="b">
+                <h3>١. ما هو الواقع الافتراضي ؟</h3>
+                <div class="options">
+                    <div class="option" data-value="a">بيئة حقيقية مع عناصر رقمية</div>
+                    <div class="option" data-value="b">بيئة اصطناعية ثلاثية الأبعاد تحاكي الواقع</div>
+                    <div class="option" data-value="c">تقنية ثنائية الأبعاد فقط</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="c">
+                <h3>٢. أي من التطبيقات التالية تستخدم تقنية الواقع المعزز؟</h3>
+                <div class="options">
+                    <div class="option" data-value="a">سناب شات</div>
+                    <div class="option" data-value="b">بوكيمون جو</div>
+                    <div class="option" data-value="c">كل ما سبق</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="a">
+                <h3>٣. ما هو الجهاز الأساسي المستخدم في الواقع الافتراضي؟</h3>
+                <div class="options">
+                    <div class="option" data-value="a">نظارات الواقع الافتراضي</div>
+                    <div class="option" data-value="b">الهاتف المحمول فقط</div>
+                    <div class="option" data-value="c">جهاز العرض العادي</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="b">
+                <h3>٤. ما هو المجال الأكثر استخداماً للواقع المعزز؟</h3>
+                <div class="options">
+                    <div class="option" data-value="a">الطب فقط</div>
+                    <div class="option" data-value="b">التعليم والترفيه</div>
+                    <div class="option" data-value="c">الصناعة فقط</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="a">
+                <h3>٥. ما هو الفرق الرئيسي بين الواقع الافتراضي والواقع المعزز؟</h3>
+                <div class="options">
+                    <div class="option" data-value="a">الواقع الافتراضي يخلق بيئة كاملة، بينما الواقع المعزز يضيف عناصر للواقع</div>
+                    <div class="option" data-value="b">لا يوجد فرق بينهما</div>
+                    <div class="option" data-value="c">الواقع المعزز أكثر تطوراً دائماً</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <!-- True/False Questions -->
+            <div class="question" data-correct="true">
+                <h3>٦. صح أم خطأ: يمكن استخدام الواقع الافتراضي في التدريب الطبي.</h3>
+                <div class="options">
+                    <div class="option" data-value="true">صح</div>
+                    <div class="option" data-value="false">خطأ</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="false">
+                <h3>٧. صح أم خطأ: الواقع المعزز يتطلب دائماً نظارات خاصة.</h3>
+                <div class="options">
+                    <div class="option" data-value="true">صح</div>
+                    <div class="option" data-value="false">خطأ</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="true">
+                <h3>٨. صح أم خطأ: يمكن استخدام الواقع المعزز في التسوق الإلكتروني.</h3>
+                <div class="options">
+                    <div class="option" data-value="true">صح</div>
+                    <div class="option" data-value="false">خطأ</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="false">
+                <h3>٩. صح أم خطأ: الواقع الافتراضي والواقع المعزز هما نفس التقنية.</h3>
+                <div class="options">
+                    <div class="option" data-value="true">صح</div>
+                    <div class="option" data-value="false">خطأ</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+    
+            <div class="question" data-correct="true">
+                <h3>١٠. صح أم خطأ: يمكن استخدام الواقع المعزز في التعليم.</h3>
+                <div class="options">
+                    <div class="option" data-value="true">صح</div>
+                    <div class="option" data-value="false">خطأ</div>
+                </div>
+                <div class="feedback"></div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>عن الموقع</h3>
+          <p>موقع تعليمي متخصص في تقنيات الواقع الافتراضي والواقع المعزز، يهدف إلى نشر المعرفة وتبسيط هذه التقنيات للمستخدم العربي.</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <ul>
+            <li><a href="web.html">الصفحة الرئيسية</a></li>
+            <li><a href="vr.html">الواقع الافتراضي</a></li>
+            <li><a href="ar.html">الواقع المعزز</a></li>
+            <li><a href="exam.html">اختبر معلوماتك</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <ul class="social-links">
+            <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+            <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+            <li><a href="#"><i class="fab fa-instagram"></i> انستغرام</a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2023 جميع الحقوق محفوظة | تم التطوير بواسطة فريق تقنيات الواقع الافتراضي</p>
+      </div>
+    </footer>
+    
+    <!-- زر العودة للأعلى -->
+    <button id="back-to-top" title="العودة للأعلى">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          const questions = document.querySelectorAll('.question');
+  
+          questions.forEach(question => {
+              const options = question.querySelectorAll('.option');
+              const feedback = question.querySelector('.feedback');
+              const correctAnswer = question.dataset.correct;
+              let answered = false;
+  
+              options.forEach(option => {
+                  option.addEventListener('click', function () {
+                      if (answered) return;
+  
+                      answered = true;
+                      const selectedValue = option.dataset.value;
+  
+                      options.forEach(opt => opt.style.cursor = 'not-allowed');
+  
+                      if (selectedValue === correctAnswer) {
+                          option.classList.add('correct');
+                          feedback.textContent = 'إجابة صحيحة!';
+                          feedback.classList.add('correct');
+                      } else {
+                          option.classList.add('incorrect');
+                          options.forEach(opt => {
+                              if (opt.dataset.value === correctAnswer) {
+                                  opt.classList.add('correct');
+                              }
+                          });
+                          feedback.textContent = 'إجابة خاطئة!';
+                          feedback.classList.add('incorrect');
+                      }
+  
+                      feedback.style.display = 'block';
+                  });
+              });
+          });
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <title>
+        رياضه
+    </title>
+    <style>
+       header {
+    height: 10vh;
+    position: relative;
+  }
+body{
+    background: url("111.jpg") center center/cover no-repeat;
+
+}
+.container {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;  /* توسيط أفقي */
+  align-items: center; 
+  }
+
+.login-box {
+  transform: scale(2.2); /* يكبر القالب 10% */
+
+  background-color: #2d3748;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 40px;
+  color: #e5e7eb;
+}
+
+.login-box h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  text-align: center;
+}
+form {
+  display: flex;
+  flex-direction: column;
+}
+input {
+  background-color: #374151;
+  color: #e5e7eb;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 16px;
+  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+input:focus {
+  background-color: #4b5563;
+  outline: none;
+  box-shadow: 0 0 0 2px #3b82f6;
+}
+button {
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+button:hover {
+  background: linear-gradient(to right, #4f46e5, #2563eb);
+}
+p {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+    </style>
+</head>
+<body>
+    <header>
+      <div class="navigation">
+        <img src="images/logo.svg" alt="VR/AR Education logo" class="logo" />
+        <nav >
+          <ul>
+            <li><a href=" web.html">الصفحه الرئيسيه </a></li>
+            <li><a href="#الواقع الافتراضي">الواقع الافتراضي </a></li>
+            <li><a href="#الواقع المعزز">الواقع المعزز</a></li>
+            <li><a href="#الاختبار">الاختبار</a></li>
+            <li><a href="#تسجيل الدخول"></a></li>
+            <li><a href="#انشاء حساب">  </a></li>
+            <div class="nav-button">
+              <button1 class="btn white-btn" id="loginBtn" onclick="window.location.href='we1.html'"><span>Log In</span></button1>
+              <button1 class="btn" id="registerBtn"  onclick="window.location.href='we2.html'"><span>Sign Up</span></button1>
+      
+          </ul>
+        </div>
+      <div class="nav-menu-btn">
+          <i class="bx bx-menu" onclick="myMenuFunction()"></i>
+      </div>
+        </nav>
+  </header>
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="login-box">
+        <img src="images/login.svg" alt="تسجيل الدخول" style="width: 150px; margin: 0 auto 2rem; display: block;" />
+        <h2>تسجيل الدخول</h2>
+        <form>
+          <input type="email" placeholder="البريد الالكتروني "required />
+          <input type="password" placeholder="كلمه المرور" required />
+          <button type="submit"><span>تسجيل الدخول</span></button>
+          <p>
+            ليس  لديك  حساب؟
+            <a href="we2.html">انشاء حساب</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </body>
+  </html>
+  
+</body>
+</html>

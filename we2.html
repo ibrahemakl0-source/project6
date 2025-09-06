@@ -1,0 +1,192 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <title>
+        رياضه
+    </title>
+    <style>
+body{
+    background: url("111.jpg") center center/cover no-repeat;
+}
+.container {
+ display: flex;
+  justify-content: center; /* يوسّط أفقي */
+  align-items: center;     /* يوسّط رأسي */
+  height: 100vh;           /* ياخد طول الشاشة */
+  margin-top: -55px;}
+.signup-box {
+ transform: scale(1.2); /* يكبر القالب 10% */
+ background-color: #2d3748;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(255, 245, 245, 0.1);
+  padding: 24px;
+  color: #fff0f0;
+}
+
+.signup-box h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.name-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+input, select {
+  background-color: #374151;
+  color: #e5e7eb;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 16px;
+  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+input:focus, select:focus {
+  background-color: #4b5563;
+  outline: none;
+  box-shadow: 0 0 0 2px #0f1c31;
+}
+
+label {
+  font-size: 14px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+
+
+
+.signup-box p {
+  margin-top: 24px;
+  font-size: 16px; /* كان 14px */
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.signup-box a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px; /* زودنا حجم اللينك */
+}
+
+
+.signup-box a:hover {
+  text-decoration: underline;
+  color: #60a5fa; /* لون أزرق أفتح عند المرور */
+}
+
+.signup-box button {
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  color: white;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  transition: background 0.2s ease-in-out;
+}
+
+
+p {
+  color: #fff;
+  margin-top: 16px;
+}
+a:hover {
+  text-decoration: underline;
+}
+button {
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  margin-top: 16px;
+  cursor: pointer;
+  transition: background 0.15s ease-in-out;
+}
+button:hover {
+  background: linear-gradient(to right, #4f46e5, #2563eb);
+}
+    </style>
+</head>
+<body>
+    <header>
+      <div class="navigation">
+        <img src="images/logo.svg" alt="VR/AR Education logo" class="logo" />
+        <nav >
+          <ul>
+            <li><a href=" web.html ">الصفحه الرئيسيه </a></li>
+            <li><a href="#الواقع الافتراضي">الواقع الافتراضي </a></li>
+            <li><a href="#الواقع المعزز">الواقع المعزز</a></li>
+            <li><a href="#الاختبار">الاختبار</a></li>
+            <li><a href="#تسجيل الدخول"></a></li>
+            <li><a href="D:\الكليه\web2\we1.html ">  </a></li>
+            <div class="nav-button">
+              <button1 class="btn white-btn" id="loginBtn" onclick="window.location.href='we1.html'"><span>Log In</span></button1>
+              <button1 class="btn" id="registerBtn"  onclick="window.location.href='we2.html'"><span>Sign Up</span></button1>
+          </div>
+          </ul>
+        </div>
+    
+      <div class="nav-menu-btn">
+          <i class="bx bx-menu" onclick="myMenuFunction()"></i>
+      </div>
+        </nav>
+  </header>
+  <div9>
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  
+    <div class="container">
+      <div class="signup-box">
+        <img src="images/register.svg" alt="إنشاء حساب" style="width: 150px; margin: 0 auto 2rem; display: block;" />
+        <h2> انشاء حساب</h2>
+        <form>
+          <div class="name-group">
+            <input type="text" placeholder=" الاسم الاول" />
+            <input type="text" placeholder=" اسم العائله" />
+          </div>
+          <input type="email" placeholder="البريد الالكتروني" />
+          <input type="email" placeholder=" تاكيد البريد الالكتروني" />
+          <input type="password" placeholder="كلمه المرور" />
+          <input type="password" placeholder="تاكيد كلمه المرور " />
+          <label for="gender">Gender</label>
+          <select id="الجنس">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+          <label for="age">العمر</label>
+          <input type="date" id="age" />
+          <p>
+هل لديك حساب            <a href="we1.html">تسجيل الدخول</a>
+          </p>
+          <button type="submit"><span>  انشاء حساب </span></button>
+        </form>
+      </div>
+    </div>
+ 
+</div9>
+</body>
+</html>

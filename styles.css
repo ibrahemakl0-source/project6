@@ -1,0 +1,258 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f0f4f8;
+  font-family: 'Tajawal', 'Readex Pro', sans-serif;
+  color: #2d3748;
+  direction: rtl;
+}
+
+/* Header and Navigation */
+header {
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+  width: 100%;
+  padding: 0 2rem;
+}
+
+.navigation img {
+  height: 50px;
+  border-radius: 8px;
+  margin-left: 1rem;
+}
+
+.navigation ul {
+  display: flex;
+  list-style-type: none;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  padding-bottom: 5px;
+}
+
+.navigation a:hover {
+  color: #ffd700;
+  border-bottom: 2px solid #ffd700;
+}
+
+.nav-button {
+  display: flex;
+  gap: 1rem;
+  margin-right: 1rem;
+}
+
+/* Buttons */
+button1, button2, button {
+  outline: none;
+  cursor: pointer;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button1 span, button2 span, button span {
+  position: relative;
+  z-index: 10;
+  transition: color 0.3s;
+}
+
+button1.white-btn {
+  background-color: white;
+  color: #3b82f6;
+}
+
+button1:not(.white-btn), button2, button {
+  background: linear-gradient(to right, #6366f1, #3b82f6);
+  color: white;
+}
+
+button1:hover, button2:hover, button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+}
+
+button1:hover span, button2:hover span, button:hover span {
+  color: #ffd700;
+}
+
+/* Hero Section */
+div1 {
+  height: 80vh;
+  background: url("images/be.jpg") center center/cover no-repeat;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+div1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+div1 h1, div1 p, div1 button2 {
+  position: relative;
+  z-index: 2;
+}
+
+div1 h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+div1 p {
+  color: #e2e8f0;
+  margin: 1.5rem 0;
+  font-size: 1.2rem;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+/* Content Sections */
+section {
+  padding: 4rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section.hero {
+  background-color: #edf2f7;
+}
+
+section.heo {
+  background-color: #fff;
+}
+
+.heroImg, section img {
+  width: 45%;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.heroImg:hover, section img:hover {
+  transform: scale(1.03);
+}
+
+.heroSub, .heoSub {
+  width: 50%;
+  padding: 0 1rem;
+}
+
+.name {
+  font-size: 1.8rem;
+  color: #4a5568;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #718096;
+  margin-bottom: 1.5rem;
+}
+
+/* Footer Styles */
+footer {
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+}
+
+footer p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navigation ul {
+    gap: 1rem;
+  }
+  
+  section, section.hero, section.heo {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .heroImg, section img, .heroSub, .heoSub {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+  
+  div1 h1 {
+    font-size: 2rem;
+  }
+  
+  div1 p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .navigation {
+    padding: 0 1rem;
+  }
+  
+  .navigation ul {
+    display: none;
+  }
+  
+  .nav-menu-btn {
+    display: block;
+  }
+  
+  div1 h1 {
+    font-size: 1.8rem;
+  }
+}
+
+  
+  

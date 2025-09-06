@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="200" fill="#f8f9fa" />
+  
+  <!-- VR headset silhouette -->
+  <path d="M346,206 C346,186 330,170 310,170 L202,170 C182,170 166,186 166,206 L166,266 C166,286 182,302 202,302 L310,302 C330,302 346,286 346,266 L346,206 Z" fill="#6366f1" />
+  
+  <!-- Headset details -->
+  <path d="M202,170 L202,302 C182,302 166,286 166,266 L166,206 C166,186 182,170 202,170 Z" fill="#3b82f6" />
+  
+  <!-- Lenses -->
+  <circle cx="220" cy="236" r="25" fill="#1f2937" />
+  <circle cx="292" cy="236" r="25" fill="#1f2937" />
+  
+  <!-- AR elements -->
+  <rect x="216" y="310" width="80" height="10" rx="5" ry="5" fill="#10b981" />
+  <rect x="236" y="320" width="40" height="30" rx="5" ry="5" fill="#10b981" opacity="0.8" />
+  
+  <!-- Connection lines -->
+  <line x1="236" y1="320" x2="220" y2="261" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" />
+  <line x1="276" y1="320" x2="292" y2="261" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3" />
+  
+  <!-- Text elements (stylized) -->
+  <path d="M190,350 L190,380 L210,380 L210,370 L200,370 L200,350 Z" fill="#6366f1" />
+  <path d="M220,350 L240,350 L240,360 L230,360 L230,365 L240,365 L240,380 L220,380 L220,370 L230,370 L230,365 L220,365 Z" fill="#6366f1" />
+  
+  <path d="M270,350 L290,350 L290,360 L280,360 L280,380 L270,380 Z" fill="#10b981" />
+  <path d="M300,350 L320,350 L320,360 L310,360 L310,365 L320,365 L320,380 L300,380 L300,370 L310,370 L310,365 L300,365 Z" fill="#10b981" />
+</svg>

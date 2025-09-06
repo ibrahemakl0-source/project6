@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <title>الواقع المعزز (AR)</title>
+    <style>
+        /* تنسيقات خاصة بصفحة الواقع المعزز */
+        .site-footer {
+            background-color: #1f2937;
+            color: #f3f4f6;
+            padding: 3rem 1rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1 1 300px;
+        }
+        
+        .footer-section h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+        }
+        
+        .footer-section p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.7rem;
+        }
+        
+        .footer-section ul li a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+        
+        .social-links li a {
+            display: flex;
+            align-items: center;
+        }
+        
+        .social-links li a i {
+            margin-left: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #374151;
+            font-size: 0.9rem;
+        }
+        .ar-content {
+            padding: 2rem 0;
+        }
+        
+        .ar-content h2 {
+            color: #4a5568;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.6rem;
+            position: relative;
+            padding-right: 1rem;
+        }
+        
+        .ar-content h2:before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0.5rem;
+            height: 1.2rem;
+            width: 4px;
+            background: linear-gradient(to bottom, #10b981, #3b82f6);
+            border-radius: 2px;
+        }
+        
+        .ar-content p {
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            color: #4b5563;
+        }
+        
+        .ar-content ul {
+            padding-right: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .ar-content li {
+            margin-bottom: 0.7rem;
+            line-height: 1.6;
+            color: #4b5563;
+        }
+        
+        .ar-content strong {
+            color: #10b981;
+            font-weight: 600;
+        }
+        
+        .ar-demo {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ar-demo h3 {
+            color: #4a5568;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .ar-demo-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .ar-demo-text {
+            flex: 1 1 400px;
+        }
+        
+        .ar-demo-visual {
+            flex: 1 1 400px;
+            position: relative;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .ar-demo-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .ar-demo-visual:hover img {
+            transform: scale(1.05);
+        }
+        
+        .ar-demo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .ar-demo-visual:hover .ar-demo-overlay {
+            opacity: 1;
+        }
+        
+        .ar-demo-btn {
+            background: linear-gradient(to right, #10b981, #3b82f6);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ar-demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .ar-marker {
+            width: 100%;
+            max-width: 300px;
+            margin: 1rem auto;
+            padding: 1rem;
+            border: 2px dashed #10b981;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .ar-marker img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        
+        .ar-marker p {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .ar-apps {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .ar-app {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .ar-app:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ar-app-img {
+            height: 180px;
+            overflow: hidden;
+        }
+        
+        .ar-app-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .ar-app:hover .ar-app-img img {
+            transform: scale(1.1);
+        }
+        
+        .ar-app-info {
+            padding: 1.5rem;
+        }
+        
+        .ar-app-info h4 {
+            color: #10b981;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .ar-app-info p {
+            color: #6b7280;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .ar-camera-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+        
+        .ar-camera-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .ar-camera-placeholder i {
+            font-size: 3rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        
+        .ar-camera-placeholder p {
+            font-size: 1.2rem;
+            color: #4b5563;
+        }
+        
+        .ar-camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .ar-camera-container:hover .ar-camera-overlay {
+            opacity: 1;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+      <div class="navigation">
+        <img src="images/logo.svg" alt="VR/AR Education logo" class="logo" />
+        <nav>
+          <ul>
+            <li><a href="web.html" class="nav-link"><i class="fas fa-home"></i> الصفحه الرئيسيه </a></li>
+            <li><a href="vr.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> الواقع الافتراضي </a></li>
+            <li><a href="ar.html" class="nav-link"><i class="fas fa-mobile-alt"></i> الواقع المعزز</a></li>
+            <li><a href="exam.html" class="nav-link"><i class="fas fa-question-circle"></i> الاختبار</a></li>
+            <div class="nav-button">
+              <button class="btn white-btn" id="loginBtn" onclick="window.location.href='we1.html'"><span><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</span></button>
+              <button class="btn" id="registerBtn" onclick="window.location.href='we2.html'"><span><i class="fas fa-user-plus"></i> إنشاء حساب</span></button>
+            </div>
+          </ul>
+        </div>
+     
+        <div class="nav-menu-btn">
+          <i class="fas fa-bars" onclick="myMenuFunction()"></i>
+        </div>
+      </nav>
+      <div class="hero-content">
+        <h1>الواقع المعزز (AR)</h1>
+        <p>اكتشف عالم الواقع المعزز وتعرف على تقنياته وتطبيقاته المختلفة وكيف يمكن أن يغير طريقة تفاعلنا مع العالم من حولنا.</p>
+        <button class="cta-button" onclick="scrollToDemo()"><span><i class="fas fa-play-circle"></i> جرب الواقع المعزز</span></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img src="ar_shopping.webp" alt="صورة الواقع المعزز" class="heroImg" />
+      <div class="heroSub">
+        <h1 class="name">الواقع المعزز (AR)</h1>
+        <p class="title">تُعد تقنية الواقع المعزز من أبرز الابتكارات التكنولوجية التي تدمج العالم الرقمي مع العالم الحقيقي، مما يفتح آفاقاً جديدة للتعلم والتفاعل.</p>
+        
+        <div class="ar-content">
+          <h2>ما هو الواقع المعزز؟</h2>
+          <p>الواقع المعزز هو تقنية تدمج العناصر الرقمية (مثل الصور والفيديوهات والمعلومات) مع البيئة الحقيقية في الوقت الفعلي. على عكس الواقع الافتراضي الذي يعزل المستخدم عن العالم الحقيقي، يعمل الواقع المعزز على إثراء العالم الحقيقي بطبقات من المعلومات الرقمية.</p>
+          
+          <h2>كيف يعمل الواقع المعزز؟</h2>
+          <ul>
+            <li><strong>الكاميرا والمستشعرات:</strong> تلتقط صوراً للعالم الحقيقي وتحدد موقع المستخدم واتجاهه</li>
+            <li><strong>المعالجة:</strong> يقوم الجهاز بتحليل ما تراه الكاميرا وتحديد أين يجب وضع العناصر الرقمية</li>
+            <li><strong>العرض:</strong> يتم عرض العناصر الرقمية على شاشة الجهاز مدمجة مع العالم الحقيقي</li>
+            <li><strong>التفاعل:</strong> يمكن للمستخدم التفاعل مع العناصر الرقمية من خلال اللمس أو الحركة</li>
+          </ul>
+          
+          <h2>أنواع الواقع المعزز</h2>
+          <ul>
+            <li><strong>الواقع المعزز القائم على العلامات:</strong> يستخدم علامات أو رموز QR لتحديد مكان وضع العناصر الرقمية</li>
+            <li><strong>الواقع المعزز بدون علامات:</strong> يستخدم نظام تحديد المواقع GPS والبوصلة لوضع العناصر الرقمية بناءً على موقع المستخدم</li>
+            <li><strong>الواقع المعزز القائم على الإسقاط:</strong> يقوم بإسقاط الضوء على الأسطح المادية لخلق تفاعلات رقمية</li>
+            <li><strong>الواقع المعزز القائم على التعرف على الأشياء:</strong> يتعرف على الأشياء الحقيقية ويضيف معلومات رقمية حولها</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ar-demo" id="ar-demo">
+      <h2>جرب الواقع المعزز</h2>
+      <p>يمكنك تجربة الواقع المعزز مباشرة من متصفحك من خلال التجارب التفاعلية التالية:</p>
+      
+      <div class="ar-demo-content">
+        <div class="ar-demo-text">
+          <h3>تجربة الواقع المعزز التعليمية</h3>
+          <p>استكشف نموذج ثلاثي الأبعاد تفاعلي يظهر في بيئتك الحقيقية. يمكنك تدوير النموذج والتفاعل معه للحصول على معلومات إضافية حول مكوناته.</p>
+          <p>امسح الرمز أدناه بكاميرا هاتفك الذكي لبدء التجربة، أو انقر على الزر لمحاكاة التجربة في المتصفح.</p>
+          
+          <div class="ar-marker">
+            <img src="Augmented-reality-education.jpg" alt="رمز الواقع المعزز" />
+            <p>امسح هذا الرمز بكاميرا هاتفك</p>
+          </div>
+        </div>
+        <div class="ar-demo-visual">
+          <img src="Augment-Reality.webp" alt="تجربة الواقع المعزز التعليمية" />
+          <div class="ar-demo-overlay">
+            <button class="ar-demo-btn" onclick="startARExperience('education')">ابدأ تجربة الواقع المعزز</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="ar-camera-container" id="ar-camera">
+        <div class="ar-camera-placeholder" onclick="activateCamera()">
+          <i class="fas fa-camera"></i>
+          <p>انقر هنا لتفعيل كاميرا الواقع المعزز</p>
+        </div>
+        <div class="ar-camera-overlay">
+          <h3>محاكاة كاميرا الواقع المعزز</h3>
+          <p>في التطبيق الحقيقي، ستظهر هنا صورة من كاميرا جهازك مع إضافة عناصر الواقع المعزز</p>
+        </div>
+      </div>
+      
+      <div class="ar-demo-content">
+        <div class="ar-demo-visual">
+          <img src="article-cGj5psYOTm4G.webp_729x410.webp" alt="تجربة تسوق بالواقع المعزز" />
+          <div class="ar-demo-overlay">
+            <button class="ar-demo-btn" onclick="startARExperience('shopping')">جرب التسوق بالواقع المعزز</button>
+          </div>
+        </div>
+        <div class="ar-demo-text">
+          <h3>تجربة التسوق بالواقع المعزز</h3>
+          <p>جرب كيف يمكنك استخدام تقنية الواقع المعزز لرؤية المنتجات في منزلك قبل شرائها. يمكنك تجربة قطع الأثاث والديكورات المختلفة في مساحتك الحقيقية.</p>
+          <p>هذه التقنية تساعدك على اتخاذ قرارات شراء أفضل من خلال رؤية كيف ستبدو المنتجات في بيئتك الحقيقية.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="heroSub">
+        <h2>تطبيقات الواقع المعزز</h2>
+        <p>يستخدم الواقع المعزز في مجموعة متنوعة من المجالات لتحسين تجربة المستخدم وتقديم قيمة مضافة. إليك بعض أبرز تطبيقات هذه التقنية:</p>
+        
+        <div class="ar-apps">
+          <div class="ar-app">
+            <div class="ar-app-img">
+              <img src="VR-in-education-660x330.jpg" alt="التعليم بالواقع المعزز" />
+            </div>
+            <div class="ar-app-info">
+              <h4>التعليم</h4>
+              <p>يجعل المواد التعليمية تفاعلية وممتعة من خلال إضافة نماذج ثلاثية الأبعاد وشروحات تفاعلية للكتب والمواد التعليمية.</p>
+            </div>
+          </div>
+          
+          <div class="ar-app">
+            <div class="ar-app-img">
+              <img src="verve-ar-0.jpg" alt="التسوق بالواقع المعزز" />
+            </div>
+            <div class="ar-app-info">
+              <h4>التسوق</h4>
+              <p>يتيح للمستهلكين تجربة المنتجات افتراضياً قبل الشراء، مثل تجربة الأثاث في المنزل أو الملابس والإكسسوارات.</p>
+            </div>
+          </div>
+          
+          <div class="ar-app">
+            <div class="ar-app-img">
+              <img src="How-Augmented-Reality-Vision-Systems-Benefit-Medical-Applications.jpeg" alt="الطب والرعاية الصحية" />
+            </div>
+            <div class="ar-app-info">
+              <h4>الطب والرعاية الصحية</h4>
+              <p>يساعد الأطباء في التشخيص والعمليات الجراحية من خلال عرض معلومات المريض ونماذج ثلاثية الأبعاد للأعضاء.</p>
+            </div>
+          </div>
+          
+          <div class="ar-app">
+            <div class="ar-app-img">
+              <img src="media_115bd75c38618926e43fe7c09830fafc18f4e1c48.png" alt="الألعاب والترفيه" />
+            </div>
+            <div class="ar-app-info">
+              <h4>الألعاب والترفيه</h4>
+              <p>يقدم تجارب ألعاب غامرة تدمج العناصر الافتراضية مع العالم الحقيقي، مثل لعبة بوكيمون جو الشهيرة.</p>
+            </div>
+          </div>
+        </div>
+        
+        <h2>مستقبل الواقع المعزز</h2>
+        <ul>
+          <li>تطوير نظارات وعدسات الواقع المعزز التي ستحل محل الهواتف الذكية</li>
+          <li>دمج الذكاء الاصطناعي مع الواقع المعزز لتقديم تجارب أكثر ذكاءً وتخصيصاً</li>
+          <li>استخدام الواقع المعزز في المدن الذكية لتوفير معلومات فورية عن المباني والخدمات</li>
+          <li>تطوير تطبيقات اجتماعية تتيح مشاركة تجارب الواقع المعزز مع الآخرين</li>
+        </ul>
+        
+        <h2>الفرق بين الواقع المعزز والواقع الافتراضي</h2>
+        <p>على الرغم من أن كلا التقنيتين تستخدمان العناصر الرقمية، إلا أن هناك اختلافات جوهرية بينهما:</p>
+        <ul>
+          <li><strong>الواقع المعزز:</strong> يضيف عناصر رقمية إلى العالم الحقيقي، ويمكن استخدامه عبر الهواتف الذكية والأجهزة اللوحية</li>
+          <li><strong>الواقع الافتراضي:</strong> يعزل المستخدم عن العالم الحقيقي وينقله إلى بيئة رقمية بالكامل، ويتطلب نظارات أو خوذات خاصة</li>
+        </ul>
+      </div>
+      <img src="كيف-يؤثر-الواقع-المعزز-و-الواقع-الافتراضي-على-العالم--780x470.jpeg" alt="مستقبل الواقع المعزز" class="heroImg" />
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h3>عن الموقع</h3>
+          <p>موقع تعليمي متخصص في تقنيات الواقع الافتراضي والواقع المعزز، يهدف إلى نشر المعرفة وتبسيط هذه التقنيات للمستخدم العربي.</p>
+        </div>
+        <div class="footer-section">
+          <h3>روابط سريعة</h3>
+          <ul>
+            <li><a href="web.html">الصفحة الرئيسية</a></li>
+            <li><a href="vr.html">الواقع الافتراضي</a></li>
+            <li><a href="ar.html">الواقع المعزز</a></li>
+            <li><a href="exam.html">اختبر معلوماتك</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>تواصل معنا</h3>
+          <ul class="social-links">
+            <li><a href="#"><i class="fab fa-twitter"></i> تويتر</a></li>
+            <li><a href="#"><i class="fab fa-facebook"></i> فيسبوك</a></li>
+            <li><a href="#"><i class="fab fa-instagram"></i> انستغرام</a></li>
+            <li><a href="#"><i class="fab fa-youtube"></i> يوتيوب</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2023 جميع الحقوق محفوظة | تم التطوير بواسطة فريق تقنيات الواقع الافتراضي</p>
+      </div>
+    </footer>
+    
+    <!-- زر العودة للأعلى -->
+    <button id="back-to-top" title="العودة للأعلى">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+      // زر العودة للأعلى
+      const backToTopButton = document.getElementById('back-to-top');
+      
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTopButton.style.display = 'block';
+        } else {
+          backToTopButton.style.display = 'none';
+        }
+      });
+      
+      backToTopButton.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // وظيفة قائمة التنقل للجوال
+      function myMenuFunction() {
+        const navLinks = document.querySelector('nav ul');
+        if (navLinks.style.display === 'flex') {
+          navLinks.style.display = 'none';
+        } else {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'column';
+        }
+      }
+      
+      // إضافة استجابة للشاشات الصغيرة
+      window.addEventListener('resize', () => {
+        const navLinks = document.querySelector('nav ul');
+        if (window.innerWidth > 768) {
+          navLinks.style.display = 'flex';
+          navLinks.style.flexDirection = 'row';
+        } else {
+          navLinks.style.display = 'none';
+        }
+      });
+      
+      // التمرير إلى قسم التجربة
+      function scrollToDemo() {
+        const demoSection = document.getElementById('ar-demo');
+        demoSection.scrollIntoView({ behavior: 'smooth' });
+      }
+      
+      // تفعيل الكاميرا (محاكاة)
+      function activateCamera() {
+        alert('هذه محاكاة لتفعيل كاميرا الواقع المعزز. في التطبيق الحقيقي، سيتم طلب الإذن للوصول إلى كاميرا جهازك.');
+      }
+      
+      // بدء تجربة الواقع المعزز
+      function startARExperience(type) {
+        alert('هذه محاكاة لتجربة الواقع المعزز. في التطبيق الحقيقي، ستبدأ هنا تجربة ' + (type === 'education' ? 'الواقع المعزز التعليمية' : 'التسوق بالواقع المعزز'));
+      }
+    </script>
+</body>
+</html>
